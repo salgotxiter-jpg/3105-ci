@@ -58,6 +58,7 @@ jobs:
         run: |
           IPA=$(ls 3105-*-unsigned.ipa | head -n1)
           gh release create "ci-${GITHUB_RUN_ID}" "$IPA" \
+            --repo "${GITHUB_REPOSITORY}" \
             --title "3105 CI build ${GITHUB_RUN_ID}" \
             --notes "Unsigned IPA built from YangJiiii/3105@main. Sign with a certificate before installing." \
-            --target "${GITHUB_SHA}" || gh release upload "ci-${GITHUB_RUN_ID}" "$IPA" --clobber
+            --target "${GITHUB_SHA}" || gh release upload "ci-${GITHUB_RUN_ID}" "$IPA" --repo "${GITHUB_REPOSITORY}" --clobber
