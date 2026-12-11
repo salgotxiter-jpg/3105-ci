@@ -14,10 +14,10 @@ jobs:
   build:
     runs-on: macos-15-intel
     steps:
-      - name: Checkout upstream source (YangJiiii/3105)
+      - name: Checkout patched source (fork)
         uses: actions/checkout@v4
         with:
-          repository: YangJiiii/3105
+          repository: salgotxiter-jpg/3105
           ref: main
 
       - name: Show Xcode and scheme
