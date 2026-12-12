@@ -40,15 +40,15 @@ jobs:
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist")
           rm -rf Payload && mkdir -p Payload
           cp -R "$APP" Payload/3105.app
-          zip -qry "ESTRAL.IPA" Payload
+          zip -qry "ESTRAL.ipa" Payload
           echo "--- SHA256 ---"
-          shasum -a 256 "ESTRAL.IPA"
+          shasum -a 256 "ESTRAL.ipa"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: ESTRAL-IPA
-          path: "ESTRAL.IPA"
+          path: "ESTRAL.ipa"
           if-no-files-found: error
           retention-days: 30
 
@@ -56,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          IPA=$(ls ESTRAL.IPA | head -n1)
+          IPA=$(ls ESTRAL.ipa | head -n1)
           gh release create "ci-${GITHUB_RUN_ID}" "$IPA" \
             --repo "${GITHUB_REPOSITORY}" \
             --title "ESTRAL build ${GITHUB_RUN_ID}" \
