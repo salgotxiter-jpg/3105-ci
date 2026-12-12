@@ -40,15 +40,15 @@ jobs:
           VERSION=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Info.plist")
           rm -rf Payload && mkdir -p Payload
           cp -R "$APP" Payload/3105.app
-          zip -qry "3105-${VERSION}-unsigned.ipa" Payload
+          zip -qry "ESTRAL.IPA" Payload
           echo "--- SHA256 ---"
-          shasum -a 256 "3105-${VERSION}-unsigned.ipa"
+          shasum -a 256 "ESTRAL.IPA"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: 3105-unsigned-ipa
-          path: "3105-*-unsigned.ipa"
+          name: ESTRAL-IPA
+          path: "ESTRAL.IPA"
           if-no-files-found: error
           retention-days: 30
 
@@ -56,9 +56,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          IPA=$(ls 3105-*-unsigned.ipa | head -n1)
+          IPA=$(ls ESTRAL.IPA | head -n1)
           gh release create "ci-${GITHUB_RUN_ID}" "$IPA" \
             --repo "${GITHUB_REPOSITORY}" \
-            --title "3105 CI build ${GITHUB_RUN_ID}" \
+            --title "ESTRAL build ${GITHUB_RUN_ID}" \
             --notes "Unsigned IPA built from YangJiiii/3105@main. Sign with a certificate before installing." \
             --target "${GITHUB_SHA}" || gh release upload "ci-${GITHUB_RUN_ID}" "$IPA" --repo "${GITHUB_REPOSITORY}" --clobber
